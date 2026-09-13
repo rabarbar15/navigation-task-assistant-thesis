@@ -1,0 +1,159 @@
+{
+  "task": {
+    "meta": {
+      "title": "Ćwiczenie 1: Kurs na punkt pomiarowy Puck",
+      "desc": "Oblicz kurs rzeczywisty na wyznaczony punkt, uwzględniając wariację magnetyczną i dewiację kompasu. Następnie wskaż punkt docelowy na mapie.",
+      "author": "Instruktor Nawigacji UJ 2026",
+      "content_md": "## Zadanie\n\nNawigatora jednostki żaglowej na pozycji 54°21.85'N 018°44.10'E polecono nawiązać kurs na punkt pomiarowy koło Pucka na pozycji 54°22.50'N 018°45.00'E.\n\n### Dane:\n- Pozycja bieżąca: 54°21.85'N 018°44.10'E\n- Punkt docelowy: 54°22.50'N 018°45.00'E\n- Wariacja magnetyczna w rejonie: 2°45'E (na rok 2026)\n- Dewiacja kompasu dla kursu rzeczywistego ~070°: -1°30'\n\n### Pytania:\n1. Oblicz kurs rzeczywisty (KR) na punkt docelowy\n2. Oblicz kurs magnetyczny (KM) z uwzględnieniem wariacji\n3. Oblicz kurs kompasowy (KK) z uwzględnieniem dewiacji\n4. Wskaż punkt docelowy na mapie"
+    },
+    "navigation": {
+      "timezone": {
+        "name": "UTC+1 (CET)",
+        "offset": "+01:00"
+      },
+      "magnetic_variation_list": [
+        {
+          "base_deg": 2.75,
+          "base_year": 2020,
+          "annual_change_deg": 0.08,
+          "lat": 54.3646,
+          "lon": 19.5074,
+          "range_nm": 50.0
+        }
+      ],
+      "compass_deviation_table": [
+        { "heading_deg": 0.0, "deviation_deg": -2.5 },
+        { "heading_deg": 45.0, "deviation_deg": -1.8 },
+        { "heading_deg": 90.0, "deviation_deg": -1.0 },
+        { "heading_deg": 135.0, "deviation_deg": 0.5 },
+        { "heading_deg": 180.0, "deviation_deg": 2.0 },
+        { "heading_deg": 225.0, "deviation_deg": 1.5 },
+        { "heading_deg": 270.0, "deviation_deg": 0.0 },
+        { "heading_deg": 315.0, "deviation_deg": -1.2 }
+      ],
+      "leeway": {
+        "close_hauled": {
+          "range": { "min_deg": 45.0, "max_deg": 70.0 },
+          "value_deg": 4.0
+        },
+        "beam_reach": {
+          "range": { "min_deg": 70.0, "max_deg": 110.0 },
+          "value_deg": 6.0
+        },
+        "broad_reach": {
+          "range": { "min_deg": 110.0, "max_deg": 160.0 },
+          "value_deg": 5.0
+        },
+        "running": {
+          "range": { "min_deg": 160.0, "max_deg": 180.0 },
+          "value_deg": 3.0
+        }
+      }
+    },
+    "chart": {
+      "file_name": "CM93_Puck_Bay_2026.cm93",
+      "bounds": {
+        "north_lat_deg": 54.4,
+        "south_lat_deg": 54.2,
+        "west_lon_deg": 18.6,
+        "east_lon_deg": 19.0
+      },
+      "margins": {
+        "top": 2.0,
+        "bottom": 2.0,
+        "left": 2.0,
+        "right": 2.0
+      }
+    }
+  },
+  "poi": [
+    {
+      "id": "poi-1",
+      "name": "Pozycja początkowa",
+      "type": "start_position",
+      "description": "Pozycja początkowa jednostki żaglowej",
+      "lat": 54.3642,
+      "lon": 18.7350
+    },
+    {
+      "id": "poi-2",
+      "name": "Punkt pomiarowy Puck",
+      "type": "waypoint_target",
+      "description": "Punkt docelowy - pomiar czasu przejścia",
+      "lat": 54.3750,
+      "lon": 18.7500
+    },
+    {
+      "id": "poi-3",
+      "name": "Latarnia Puck",
+      "type": "landmark",
+      "description": "Latarnia charakterystyczna dla orientacji",
+      "lat": 54.3800,
+      "lon": 18.7600
+    },
+    {
+      "id": "poi-4",
+      "name": "Pławy nawigacyjne",
+      "type": "buoy",
+      "description": "Pławy z systemem nawigacyjnym",
+      "lat": 54.3700,
+      "lon": 18.7450
+    }
+  ],
+  "solution": {
+    "trk": [
+      {
+        "id": "trk-1",
+        "time": "2026-06-13T10:00:00Z",
+        "position": {
+          "lat": 54.3642,
+          "lon": 18.7350,
+          "position_txt": "54°21'51\"N 018°44'06\"E"
+        },
+        "distance_nm": 0.0,
+        "log_nm": 0.0,
+        "course_compass_deg": 0.0,
+        "course_true_deg": 69.5,
+        "course_over_ground_deg": 70.0,
+        "wind_true_deg": 180.0,
+        "wind_app_deg": 120.0,
+        "speed_kn": 0.0
+      },
+      {
+        "id": "trk-2",
+        "time": "2026-06-13T10:15:00Z",
+        "position": {
+          "lat": 54.3690,
+          "lon": 18.7420,
+          "position_txt": "54°22'08\"N 018°44'31\"E"
+        },
+        "distance_nm": 0.55,
+        "log_nm": 0.55,
+        "course_compass_deg": 68.0,
+        "course_true_deg": 70.0,
+        "course_over_ground_deg": 71.0,
+        "wind_true_deg": 180.0,
+        "wind_app_deg": 120.0,
+        "speed_kn": 4.4
+      },
+      {
+        "id": "trk-3",
+        "time": "2026-06-13T10:30:00Z",
+        "position": {
+          "lat": 54.3750,
+          "lon": 18.7500,
+          "position_txt": "54°22'30\"N 018°45'00\"E"
+        },
+        "distance_nm": 1.15,
+        "log_nm": 1.70,
+        "course_compass_deg": 68.5,
+        "course_true_deg": 70.0,
+        "course_over_ground_deg": 71.0,
+        "wind_true_deg": 180.0,
+        "wind_app_deg": 120.0,
+        "speed_kn": 4.6
+      }
+    ],
+    "comment": "Ćwiczenie wykonane pomyślnie. Kurs utrzymany ze średnim odchyleniem 1°. Czas przejścia 30 minut, średnia prędkość 4.5 węzłów."
+  }
+}

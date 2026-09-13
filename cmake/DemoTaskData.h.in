@@ -1,0 +1,6 @@
+#pragma once
+
+// Generated from data/demo_aurora.json. Edit the JSON, not this header.
+namespace task::demo_data {
+inline constexpr char kAuroraJson[] = R"AURORA_JSON(@AURORA_DEMO_JSON@)AURORA_JSON";
+}

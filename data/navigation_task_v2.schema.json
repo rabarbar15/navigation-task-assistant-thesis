@@ -1,0 +1,997 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uj.edu.pl/navigation-task/schema/2.0.0",
+  "title": "Navigation Task Schema - UJ 2026",
+  "description": "Schema for navigation tasks supported by Navigation Task Assistant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task",
+    "poi",
+    "solution"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "meta",
+        "navigation",
+        "chart"
+      ],
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/taskMeta"
+        },
+        "navigation": {
+          "$ref": "#/$defs/navigationData"
+        },
+        "chart": {
+          "$ref": "#/$defs/chartData"
+        }
+      }
+    },
+    "poi": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/poi"
+      }
+    },
+    "solution": {
+      "$ref": "#/$defs/taskSolution"
+    }
+  },
+  "$defs": {
+    "latitude": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "angle360": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 360
+    },
+    "angle180": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 180
+    },
+    "nonNegativeNumber": {
+      "type": "number",
+      "minimum": 0
+    },
+    "positiveNumber": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "taskMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "desc",
+        "author",
+        "content_md"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_md": {
+          "type": "string"
+        }
+      }
+    },
+    "timezone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "offset"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offset": {
+          "type": "string",
+          "pattern": "^([+-])((0[0-9]|1[0-3]):[0-5][0-9]|14:00)$"
+        }
+      }
+    },
+    "magneticVariationEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_deg",
+        "base_year",
+        "annual_change_deg",
+        "lat",
+        "lon",
+        "range_nm"
+      ],
+      "properties": {
+        "base_deg": {
+          "type": "number"
+        },
+        "base_year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100
+        },
+        "annual_change_deg": {
+          "type": "number"
+        },
+        "lat": {
+          "$ref": "#/$defs/latitude"
+        },
+        "lon": {
+          "$ref": "#/$defs/longitude"
+        },
+        "range_nm": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        }
+      }
+    },
+    "compassDeviationEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heading_deg",
+        "deviation_deg"
+      ],
+      "properties": {
+        "heading_deg": {
+          "$ref": "#/$defs/angle360"
+        },
+        "deviation_deg": {
+          "type": "number"
+        }
+      }
+    },
+    "leewayRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "range",
+        "value_deg"
+      ],
+      "properties": {
+        "range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min_deg",
+            "max_deg"
+          ],
+          "properties": {
+            "min_deg": {
+              "$ref": "#/$defs/angle180"
+            },
+            "max_deg": {
+              "$ref": "#/$defs/angle180"
+            }
+          }
+        },
+        "value_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 90
+        }
+      }
+    },
+    "navigationData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compass_deviation_table",
+        "leeway"
+      ],
+      "properties": {
+        "timezone": {
+          "$ref": "#/$defs/timezone"
+        },
+        "magnetic_variation_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/magneticVariationEntry"
+          }
+        },
+        "compass_deviation_table": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compassDeviationEntry"
+          }
+        },
+        "leeway": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "close_hauled": {
+              "$ref": "#/$defs/leewayRange"
+            },
+            "beam_reach": {
+              "$ref": "#/$defs/leewayRange"
+            },
+            "broad_reach": {
+              "$ref": "#/$defs/leewayRange"
+            },
+            "running": {
+              "$ref": "#/$defs/leewayRange"
+            }
+          }
+        }
+      }
+    },
+    "chartBounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "north_lat_deg",
+        "south_lat_deg",
+        "west_lon_deg",
+        "east_lon_deg"
+      ],
+      "properties": {
+        "north_lat_deg": {
+          "$ref": "#/$defs/latitude"
+        },
+        "south_lat_deg": {
+          "$ref": "#/$defs/latitude"
+        },
+        "west_lon_deg": {
+          "$ref": "#/$defs/longitude"
+        },
+        "east_lon_deg": {
+          "$ref": "#/$defs/longitude"
+        }
+      }
+    },
+    "chartMargins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "properties": {
+        "top": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "bottom": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "left": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "right": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        }
+      }
+    },
+    "chartData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bounds",
+        "margins"
+      ],
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional chart identifier. Not currently used by the runtime."
+        },
+        "bounds": {
+          "$ref": "#/$defs/chartBounds"
+        },
+        "margins": {
+          "$ref": "#/$defs/chartMargins"
+        }
+      }
+    },
+    "poi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "description",
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^poi-[0-9]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "lat": {
+          "$ref": "#/$defs/latitude"
+        },
+        "lon": {
+          "$ref": "#/$defs/longitude"
+        }
+      }
+    },
+    "geoPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "lat": {
+          "$ref": "#/$defs/latitude"
+        },
+        "lon": {
+          "$ref": "#/$defs/longitude"
+        }
+      }
+    },
+    "solutionPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^pos-[0-9]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/geoPosition"
+        },
+        "log_nm": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        }
+      }
+    },
+    "solutionLeg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from_position_id",
+        "to_position_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^leg-[0-9]+$"
+        },
+        "from_position_id": {
+          "type": "string",
+          "pattern": "^pos-[0-9]+$"
+        },
+        "to_position_id": {
+          "type": "string",
+          "pattern": "^pos-[0-9]+$"
+        },
+        "course_over_ground_deg": {
+          "$ref": "#/$defs/angle360"
+        },
+        "distance_nm": {
+          "$ref": "#/$defs/positiveNumber"
+        }
+      }
+    },
+    "calculationExpectedValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "unit",
+        "value"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string"
+        },
+        "value_type": {
+          "type": "string",
+          "enum": [
+            "number",
+            "course_bearing",
+            "course_over_ground",
+            "angular_correction",
+            "distance",
+            "speed",
+            "time_hhmm"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "tolerance": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "expected_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "reference_leg_course",
+                "reference_leg_distance",
+                "magnetic_variation",
+                "course_conversion"
+              ]
+            },
+            "leg_id": {
+              "type": "string",
+              "pattern": "^leg-[0-9]+$"
+            },
+            "position_id": {
+              "type": "string",
+              "pattern": "^pos-[0-9]+$"
+            },
+            "year": {
+              "type": "number",
+              "minimum": 1900,
+              "maximum": 2100
+            },
+            "compass_course_deg": {
+              "$ref": "#/$defs/angle360"
+            },
+            "output": {
+              "type": "string",
+              "enum": [
+                "compass_course",
+                "magnetic_course",
+                "true_course",
+                "course_through_water"
+              ]
+            },
+            "wind_from_deg": {
+              "$ref": "#/$defs/angle360"
+            },
+            "input": {
+              "type": "string",
+              "enum": [
+                "compass_course",
+                "course_through_water"
+              ]
+            },
+            "course_through_water_deg": {
+              "$ref": "#/$defs/angle360"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "reference_leg_course",
+                      "reference_leg_distance"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "leg_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "magnetic_variation"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "position_id",
+                  "year"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "course_conversion"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "output"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "course_conversion"
+                  },
+                  "input": {
+                    "const": "compass_course"
+                  }
+                },
+                "required": [
+                  "type",
+                  "input"
+                ]
+              },
+              "then": {
+                "required": [
+                  "compass_course_deg"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "course_conversion"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "not": {
+                  "required": [
+                    "input"
+                  ]
+                }
+              },
+              "then": {
+                "required": [
+                  "compass_course_deg"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "course_conversion"
+                  },
+                  "input": {
+                    "const": "course_through_water"
+                  }
+                },
+                "required": [
+                  "type",
+                  "input"
+                ]
+              },
+              "then": {
+                "required": [
+                  "course_through_water_deg",
+                  "position_id",
+                  "year",
+                  "wind_from_deg"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "course_conversion"
+                  },
+                  "output": {
+                    "enum": [
+                      "true_course",
+                      "course_through_water"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "output"
+                ]
+              },
+              "then": {
+                "required": [
+                  "position_id",
+                  "year"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "course_conversion"
+                  },
+                  "output": {
+                    "const": "course_through_water"
+                  }
+                },
+                "required": [
+                  "type",
+                  "output"
+                ]
+              },
+              "then": {
+                "required": [
+                  "wind_from_deg"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "studentStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "instruction"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^step-[0-9]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "position_marker",
+            "calculation_form",
+            "dead_reckoning_leg",
+            "bearing_line",
+            "bearing_fix"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool_hint": {
+          "type": "string",
+          "enum": [
+            "PositionMarkerTool",
+            "CalculationFormTool",
+            "CourseLineTool",
+            "BearingLineTool",
+            "BearingFixTool"
+          ]
+        },
+        "expected_position_id": {
+          "type": "string",
+          "pattern": "^pos-[0-9]+$"
+        },
+        "expected_leg_id": {
+          "type": "string",
+          "pattern": "^leg-[0-9]+$"
+        },
+        "locked_start_position_id": {
+          "type": "string",
+          "pattern": "^pos-[0-9]+$"
+        },
+        "course_line_mode": {
+          "type": "string",
+          "enum": [
+            "full_leg",
+            "course_then_distance"
+          ],
+          "default": "full_leg"
+        },
+        "show_expected_to_user": {
+          "type": "boolean",
+          "default": false
+        },
+        "expected_angle_deg": {
+          "$ref": "#/$defs/angle360"
+        },
+        "tolerance_m": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "tolerance_deg": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "tolerance_numeric": {
+          "$ref": "#/$defs/nonNegativeNumber"
+        },
+        "expected_values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/calculationExpectedValue"
+          }
+        },
+        "course_value_reference": {
+          "$ref": "#/$defs/calculationValueReference"
+        },
+        "distance_value_reference": {
+          "$ref": "#/$defs/calculationValueReference"
+        },
+        "expected_poi_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_observation_ids": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "display": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "show_result_label": {
+              "type": "boolean"
+            },
+            "result_label": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "position_marker"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "tool_hint",
+              "expected_position_id",
+              "tolerance_m"
+            ],
+            "properties": {
+              "tool_hint": {
+                "const": "PositionMarkerTool"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "calculation_form"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "tool_hint",
+              "expected_values"
+            ],
+            "properties": {
+              "tool_hint": {
+                "const": "CalculationFormTool"
+              },
+              "expected_values": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dead_reckoning_leg"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "tool_hint",
+              "expected_position_id",
+              "expected_leg_id",
+              "tolerance_m",
+              "tolerance_deg",
+              "tolerance_numeric"
+            ],
+            "properties": {
+              "tool_hint": {
+                "const": "CourseLineTool"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bearing_line"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "tool_hint",
+              "expected_poi_id",
+              "expected_observation_id",
+              "expected_angle_deg",
+              "tolerance_deg",
+              "tolerance_m"
+            ],
+            "properties": {
+              "tool_hint": {
+                "const": "BearingLineTool"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bearing_fix"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "tool_hint",
+              "expected_position_id",
+              "source_observation_ids",
+              "tolerance_m"
+            ],
+            "properties": {
+              "tool_hint": {
+                "const": "BearingFixTool"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "taskSolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positions",
+        "legs",
+        "steps"
+      ],
+      "properties": {
+        "positions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/solutionPosition"
+          }
+        },
+        "legs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/solutionLeg"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/studentStep"
+          }
+        },
+        "comment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "calculationValueReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_step_id",
+        "value_id"
+      ],
+      "properties": {
+        "source_step_id": {
+          "type": "string",
+          "pattern": "^step-[0-9]+$"
+        },
+        "value_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

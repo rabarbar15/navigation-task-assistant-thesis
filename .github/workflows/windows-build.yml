@@ -1,0 +1,293 @@
+name: Windows plugin build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - windows-build
+      - 'feature/**'
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install gettext
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          choco install `
+            poedit `
+            --version=2.4.2 `
+            --no-progress `
+            -y
+
+          $gettext = (
+            "C:\Program Files (x86)" +
+            "\Poedit\Gettexttools\bin"
+          )
+
+          if (-not (Test-Path $gettext)) {
+            throw "Gettext directory was not created."
+          }
+
+          $gettext |
+            Out-File `
+              -FilePath $env:GITHUB_PATH `
+              -Encoding utf8 `
+              -Append
+
+      - name: Install wxWidgets 3.2.6
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $cache = Join-Path `
+            $env:GITHUB_WORKSPACE `
+            "cache"
+
+          $wx = Join-Path `
+            $cache `
+            "wxWidgets"
+
+          New-Item `
+            -ItemType Directory `
+            -Force `
+            -Path $cache |
+            Out-Null
+
+          New-Item `
+            -ItemType Directory `
+            -Force `
+            -Path $wx |
+            Out-Null
+
+          $headers = Join-Path `
+            $cache `
+            "wxWidgets-headers.7z"
+
+          $runtime = Join-Path `
+            $cache `
+            "wxWidgets-runtime.7z"
+
+          $development = Join-Path `
+            $cache `
+            "wxWidgets-development.7z"
+
+          Invoke-WebRequest `
+            -Uri "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.6/wxWidgets-3.2.6-headers.7z" `
+            -OutFile $headers
+
+          Invoke-WebRequest `
+            -Uri "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.6/wxMSW-3.2.6_vc14x_ReleaseDLL.7z" `
+            -OutFile $runtime
+
+          Invoke-WebRequest `
+            -Uri "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.6/wxMSW-3.2.6_vc14x_Dev.7z" `
+            -OutFile $development
+
+          & 7z x `
+            $headers `
+            "-o$wx" `
+            -y
+
+          & 7z x `
+            $runtime `
+            "-o$wx" `
+            -y
+
+          & 7z x `
+            $development `
+            "-o$wx" `
+            -y
+
+          $originalLib = Join-Path `
+            $wx `
+            "lib\vc14x_dll"
+
+          $expectedLib = Join-Path `
+            $wx `
+            "lib\vc_dll"
+
+          if (
+            (Test-Path $originalLib) -and
+            -not (Test-Path $expectedLib)
+          ) {
+            Rename-Item `
+              -Path $originalLib `
+              -NewName "vc_dll"
+          }
+
+          if (-not (Test-Path $expectedLib)) {
+            throw "wxWidgets vc_dll directory is missing."
+          }
+
+          "WXWIN=$wx" |
+            Out-File `
+              -FilePath $env:GITHUB_ENV `
+              -Encoding utf8 `
+              -Append
+
+          "wxWidgets_ROOT_DIR=$wx" |
+            Out-File `
+              -FilePath $env:GITHUB_ENV `
+              -Encoding utf8 `
+              -Append
+
+          "wxWidgets_LIB_DIR=$expectedLib" |
+            Out-File `
+              -FilePath $env:GITHUB_ENV `
+              -Encoding utf8 `
+              -Append
+
+          $wx |
+            Out-File `
+              -FilePath $env:GITHUB_PATH `
+              -Encoding utf8 `
+              -Append
+
+          $expectedLib |
+            Out-File `
+              -FilePath $env:GITHUB_PATH `
+              -Encoding utf8 `
+              -Append
+
+      - name: Configure
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          cmake `
+            -S . `
+            -B build-windows `
+            -G "Visual Studio 17 2022" `
+            -A Win32 `
+            -DBUILD_TESTING=OFF `
+            "-DwxWidgets_ROOT_DIR=$env:wxWidgets_ROOT_DIR" `
+            "-DwxWidgets_LIB_DIR=$env:wxWidgets_LIB_DIR"
+
+      - name: Build plugin
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          cmake `
+            --build build-windows `
+            --target task_assistant_pi `
+            --config RelWithDebInfo `
+            --parallel 4
+
+      - name: Collect DLL and symbols
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $artifactDir = Join-Path `
+            $env:GITHUB_WORKSPACE `
+            "windows-artifact"
+
+          New-Item `
+            -ItemType Directory `
+            -Force `
+            -Path $artifactDir |
+            Out-Null
+
+          $dll = Get-ChildItem `
+            -Path build-windows `
+            -Filter "task_assistant_pi.dll" `
+            -Recurse |
+            Select-Object -First 1
+
+          if (-not $dll) {
+            throw "task_assistant_pi.dll was not generated."
+          }
+
+          Copy-Item `
+            -Path $dll.FullName `
+            -Destination (
+              Join-Path $artifactDir "task_assistant_pi.dll"
+            )
+
+          $pdb = Get-ChildItem `
+            -Path build-windows `
+            -Filter "task_assistant_pi.pdb" `
+            -Recurse |
+            Select-Object -First 1
+
+          if ($pdb) {
+            Copy-Item `
+              -Path $pdb.FullName `
+              -Destination (
+                Join-Path $artifactDir "task_assistant_pi.pdb"
+              )
+          }
+
+          @(
+            "Configuration: RelWithDebInfo"
+            "Generator: Visual Studio 17 2022"
+            "Platform: Win32"
+            "OpenCPN API: 1.18"
+            "wxWidgets: 3.2.6"
+            "Commit: $env:GITHUB_SHA"
+          ) |
+            Set-Content `
+              -Path (
+                Join-Path `
+                  $artifactDir `
+                  "windows-build-info.txt"
+              )
+
+          Get-ChildItem $artifactDir
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-assistant-windows-relwithdebinfo
+          path: windows-artifact/
+          if-no-files-found: error
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup --yes --no-progress
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $dll = Join-Path `
+            $env:GITHUB_WORKSPACE `
+            "windows-artifact\task_assistant_pi.dll"
+
+          if (-not (Test-Path -LiteralPath $dll)) {
+              throw "Installer input DLL was not found: $dll"
+          }
+
+          & .\installer\windows\build-installer.ps1 -DllPath $dll
+
+      - name: Verify Windows installer
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem `
+            -Path "installer\windows\output" `
+            -Filter "TaskAssistantSetup-*-Windows-x64.exe" `
+            -File)
+
+          if ($installers.Count -ne 1) {
+              throw "Expected exactly one Windows installer."
+          }
+
+          $installers |
+              Select-Object FullName, Length, LastWriteTime
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-assistant-windows-installer
+          path: installer/windows/output/TaskAssistantSetup-*-Windows-x64.exe
+          if-no-files-found: error

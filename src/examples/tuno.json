@@ -1,0 +1,765 @@
+{
+  "schema_version": "2.0.0",
+  "task": {
+    "meta": {
+      "title": "Tunø – pełne zadanie nawigacyjne",
+      "desc": "Zadanie obejmuje zliczenie drogi, zmianę kursu, pozycję obserwowaną z dwóch namiarów oraz końcową zmianę kursu.",
+      "author": "UJ 2026 – wersja demonstracyjna",
+      "content_md": "10.04.2021, godz. 08:48. Pozycja początkowa PZ 0848: 55°40.1'N 010°06.4'E, log 54.3 NM. Deklinacja 1°50'E w 2017 roku, zmiana roczna 8'E. Wiatr SW. Jacht płynie KK 066° z prędkością 5 kn. Po 15.5 NM wykonuje zwrot w kierunku latarni Tunø. O 13:12 mija prawą burtą pławę Fl.R.3s i zmienia kurs na KDw 320°. Płynie 3.4 kn przez 2 h 24 min. Po minięciu zachodniej pławy kardynalnej wyznacza pozycję obserwowaną z NK1 093° na latarnię Kirke oraz NK2 324° na latarnię Aero. Wiatr zmienia się na S. Następnie jacht kieruje się na KDw 021°."
+    },
+    "navigation": {
+      "timezone": {
+        "name": "Europe/Warsaw",
+        "offset": "+02:00"
+      },
+      "magnetic_variation_list": [
+        {
+          "base_deg": 1.8333,
+          "base_year": 2017,
+          "annual_change_deg": 0.1333,
+          "lat": 55.6683,
+          "lon": 10.1067,
+          "range_nm": 80.0
+        }
+      ],
+      "compass_deviation_table": [
+        {
+          "heading_deg": 0.0,
+          "deviation_deg": 8.0
+        },
+        {
+          "heading_deg": 30.0,
+          "deviation_deg": 6.0
+        },
+        {
+          "heading_deg": 60.0,
+          "deviation_deg": 2.0
+        },
+        {
+          "heading_deg": 90.0,
+          "deviation_deg": -3.0
+        },
+        {
+          "heading_deg": 120.0,
+          "deviation_deg": -5.0
+        },
+        {
+          "heading_deg": 150.0,
+          "deviation_deg": -7.0
+        },
+        {
+          "heading_deg": 180.0,
+          "deviation_deg": -2.0
+        },
+        {
+          "heading_deg": 210.0,
+          "deviation_deg": 0.0
+        },
+        {
+          "heading_deg": 240.0,
+          "deviation_deg": 3.0
+        },
+        {
+          "heading_deg": 270.0,
+          "deviation_deg": 6.0
+        },
+        {
+          "heading_deg": 300.0,
+          "deviation_deg": 9.0
+        },
+        {
+          "heading_deg": 330.0,
+          "deviation_deg": 9.0
+        }
+      ],
+      "leeway": {
+        "close_hauled": {
+          "range": {
+            "min_deg": 30.0,
+            "max_deg": 60.0
+          },
+          "value_deg": 10.0
+        },
+        "beam_reach": {
+          "range": {
+            "min_deg": 60.0,
+            "max_deg": 120.0
+          },
+          "value_deg": 5.0
+        },
+        "broad_reach": {
+          "range": {
+            "min_deg": 120.0,
+            "max_deg": 160.0
+          },
+          "value_deg": 3.0
+        },
+        "running": {
+          "range": {
+            "min_deg": 160.0,
+            "max_deg": 180.0
+          },
+          "value_deg": 0.0
+        }
+      }
+    },
+    "chart": {
+      "file_name": "tuno-demo",
+      "bounds": {
+        "north_lat_deg": 56.2,
+        "south_lat_deg": 55.4,
+        "west_lon_deg": 9.8,
+        "east_lon_deg": 11.25
+      },
+      "margins": {
+        "top": 2.0,
+        "bottom": 2.0,
+        "left": 2.0,
+        "right": 2.0
+      }
+    }
+  },
+  "solution": {
+    "positions": [
+      {
+        "id": "pos-001",
+        "label": "PZ 0848",
+        "type": "start",
+        "time": "2021-04-10T08:48:00+02:00",
+        "log_nm": 54.3,
+        "position": {
+          "lat": 55.668333,
+          "lon": 10.106667,
+          "position_txt": "55°40.100'N 010°06.400'E"
+        },
+        "source": "Pozycja początkowa z treści zadania; log 54.3 NM"
+      },
+      {
+        "id": "pos-002",
+        "label": "PZ 1154",
+        "type": "dead_reckoning",
+        "time": "2021-04-10T11:54:00+02:00",
+        "log_nm": 69.8,
+        "position": {
+          "lat": 55.776734,
+          "lon": 10.522679,
+          "position_txt": "55°46.604'N 010°31.361'E"
+        },
+        "source": "15.5 NM od PZ 0848 po KDd 065°; log 69.8 NM"
+      },
+      {
+        "id": "pos-003",
+        "label": "PZ 1312",
+        "type": "dead_reckoning",
+        "time": "2021-04-10T13:12:00+02:00",
+        "log_nm": 76.3,
+        "position": {
+          "lat": 55.865366,
+          "lon": 10.633339,
+          "position_txt": "55°51.922'N 010°38.000'E"
+        },
+        "source": "6.5 NM w kierunku latarni Tunø; log 76.3 NM"
+      },
+      {
+        "id": "pos-004",
+        "label": "PZ 1536",
+        "type": "dead_reckoning",
+        "time": "2021-04-10T15:36:00+02:00",
+        "log_nm": 84.5,
+        "position": {
+          "lat": 55.969379,
+          "lon": 10.477237,
+          "position_txt": "55°58.163'N 010°28.634'E"
+        },
+        "source": "8.2 NM po KDd 320°; log 84.5 NM"
+      },
+      {
+        "id": "pos-005",
+        "label": "PO 1536",
+        "type": "observed_fix",
+        "time": "2021-04-10T15:36:00+02:00",
+        "log_nm": 84.5,
+        "position": {
+          "lat": 55.96539,
+          "lon": 10.457662,
+          "position_txt": "55°57.923'N 010°27.460'E"
+        },
+        "source": "Przecięcie linii pozycyjnych z namiarów na latarnie Kirke i Aero"
+      }
+    ],
+    "legs": [
+      {
+        "id": "leg-001",
+        "from_position_id": "pos-001",
+        "to_position_id": "pos-002",
+        "navigation_type": "dead_reckoning",
+        "distance_nm": 15.5,
+        "course_over_ground_deg": 66.0
+      },
+      {
+        "id": "leg-002",
+        "from_position_id": "pos-002",
+        "to_position_id": "pos-003",
+        "navigation_type": "dead_reckoning",
+        "distance_nm": 6.5,
+        "course_over_ground_deg": 345.0
+      },
+      {
+        "id": "leg-003",
+        "from_position_id": "pos-003",
+        "to_position_id": "pos-004",
+        "navigation_type": "dead_reckoning",
+        "distance_nm": 8.2,
+        "course_over_ground_deg": 320.0
+      }
+    ],
+    "steps": [
+      {
+        "id": "step-001",
+        "type": "position_marker",
+        "title": "Zaznacz pozycję początkową",
+        "instruction": "Zaznacz PZ 0848 na mapie.\nWspółrzędne: 55°40.100'N 010°06.400'E\nUżyj narzędzia Position Marker.",
+        "tool_hint": "PositionMarkerTool",
+        "expected_position_id": "pos-001",
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500,
+        "tolerance_deg": null,
+        "tolerance_numeric": null
+      },
+      {
+        "id": "step-002",
+        "type": "calculation_form",
+        "title": "Oblicz kurs pierwszego etapu",
+        "instruction": "Zaktualizuj deklinację na rok 2021, odczytaj dewiację dla KK 066°, określ rodzaj żeglugi przy wietrze SW i oblicz KR, KDw oraz KDd.",
+        "tool_hint": "CalculationFormTool",
+        "expected_position_id": null,
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": null,
+        "tolerance_deg": null,
+        "tolerance_numeric": null,
+        "given_values": [
+          {
+            "id": "date",
+            "label": "Data",
+            "value": "10.04.2021"
+          },
+          {
+            "id": "kk",
+            "label": "KK",
+            "value": "066°"
+          },
+          {
+            "id": "variation",
+            "label": "Deklinacja",
+            "value": "1°50'E w 2017, zmiana roczna 8'E"
+          },
+          {
+            "id": "wind",
+            "label": "Wiatr",
+            "value": "SW"
+          },
+          {
+            "id": "speed",
+            "label": "Prędkość",
+            "value": "5 kn"
+          },
+          {
+            "id": "distance",
+            "label": "Droga",
+            "value": "15.5 NM"
+          }
+        ],
+        "expected_values": [
+          {
+            "id": "variation_2021",
+            "label": "Deklinacja 2021",
+            "unit": "deg",
+            "value": 2.0,
+            "tolerance": 0.5
+          },
+          {
+            "id": "km",
+            "label": "KM",
+            "unit": "deg",
+            "value": 67.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kr",
+            "label": "KR",
+            "unit": "deg",
+            "value": 69.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kdw",
+            "label": "KDw",
+            "unit": "deg",
+            "value": 66.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kdd",
+            "label": "KDd",
+            "unit": "deg",
+            "value": 66.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "time_hhmm",
+            "label": "Czas PZ",
+            "unit": "HHMM",
+            "value": 1154,
+            "tolerance": 0
+          }
+        ]
+      },
+      {
+        "id": "step-003",
+        "type": "dead_reckoning_leg",
+        "title": "Narysuj pierwszy odcinek zliczeniowy",
+        "instruction": "Start: zaakceptowana PZ 0848\nKurs: użyj KDd obliczonego w poprzednim kroku\nDroga: 15.5 NM\nPo zakończeniu odcinka utwórz PZ 1154.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-002",
+        "expected_leg_id": "leg-001",
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1,
+        "course_value_reference": {
+          "source_step_id": "step-002",
+          "value_id": "kdd"
+        }
+      },
+      {
+        "id": "step-004",
+        "type": "calculation_form",
+        "title": "Oblicz dane pozycji 1154 i kurs na latarnię Tunø",
+        "instruction": "Oblicz czas zakończenia pierwszego odcinka i stan logu. Następnie wyznacz KDd na latarnię Tunø oraz KK wymagany przy wietrze SW.",
+        "tool_hint": "CalculationFormTool",
+        "expected_position_id": null,
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": "poi-001",
+        "tolerance_m": null,
+        "tolerance_deg": null,
+        "tolerance_numeric": null,
+        "given_values": [
+          {
+            "id": "start_time",
+            "label": "Czas początkowy",
+            "value": "08:48"
+          },
+          {
+            "id": "speed",
+            "label": "Prędkość",
+            "value": "5 kn"
+          },
+          {
+            "id": "distance",
+            "label": "Droga",
+            "value": "15.5 NM"
+          },
+          {
+            "id": "initial_log",
+            "label": "Log początkowy",
+            "value": "54.3 NM"
+          },
+          {
+            "id": "target",
+            "label": "Cel",
+            "value": "Latarnia Tunø Oc.WRG.5s 31m 12/9M"
+          }
+        ],
+        "expected_values": [
+          {
+            "id": "travel_time_min",
+            "label": "Czas żeglugi",
+            "unit": "min",
+            "value": 186.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "time_hhmm",
+            "label": "Czas PZ",
+            "unit": "HHMM",
+            "value": 1312,
+            "tolerance": 0
+          },
+          {
+            "id": "log",
+            "label": "Stan logu",
+            "unit": "NM",
+            "value": 69.8,
+            "tolerance": 0.1
+          },
+          {
+            "id": "kdd",
+            "label": "KDd na latarnię",
+            "unit": "deg",
+            "value": 345.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kr",
+            "label": "KR",
+            "unit": "deg",
+            "value": 342.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "km",
+            "label": "KM",
+            "unit": "deg",
+            "value": 340.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kk",
+            "label": "KK",
+            "unit": "deg",
+            "value": 331.0,
+            "tolerance": 1.0
+          }
+        ]
+      },
+      {
+        "id": "step-005",
+        "type": "dead_reckoning_leg",
+        "title": "Narysuj odcinek w kierunku latarni Tunø",
+        "instruction": "Start: zaakceptowana PZ 1154\nKierunek: latarnia Tunø\nPrędkość: 5 kn\nPłyń do godziny 13:12, czyli 6.5 NM.\nKoniec odcinka: prawa burta pławy Fl.R.3s.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-003",
+        "expected_leg_id": "leg-002",
+        "expected_observation_id": null,
+        "expected_poi_id": "poi-002",
+        "tolerance_m": 500,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1,
+        "course_value_reference": {
+          "source_step_id": "step-004",
+          "value_id": "kdd"
+        }
+      },
+      {
+        "id": "step-006",
+        "type": "calculation_form",
+        "title": "Oblicz trzeci etap rejsu",
+        "instruction": "Od godziny 13:12 jacht płynie KDw 320° z prędkością 3.4 kn przez 2 godziny 24 minuty. Oblicz drogę, czas końcowy, stan logu, KR, KK i KDd.",
+        "tool_hint": "CalculationFormTool",
+        "expected_position_id": null,
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": null,
+        "tolerance_deg": null,
+        "tolerance_numeric": null,
+        "given_values": [
+          {
+            "id": "start_time",
+            "label": "Czas początkowy",
+            "value": "13:12"
+          },
+          {
+            "id": "kdw",
+            "label": "KDw",
+            "value": "320°"
+          },
+          {
+            "id": "speed",
+            "label": "Prędkość",
+            "value": "3.4 kn"
+          },
+          {
+            "id": "duration",
+            "label": "Czas żeglugi",
+            "value": "2 h 24 min"
+          },
+          {
+            "id": "wind",
+            "label": "Wiatr",
+            "value": "SW"
+          },
+          {
+            "id": "initial_log",
+            "label": "Log na początku etapu",
+            "value": "76.3 NM"
+          }
+        ],
+        "expected_values": [
+          {
+            "id": "distance",
+            "label": "Droga",
+            "unit": "NM",
+            "value": 8.2,
+            "tolerance": 0.1
+          },
+          {
+            "id": "time_hhmm",
+            "label": "Czas PZ",
+            "unit": "HHMM",
+            "value": 1536,
+            "tolerance": 0
+          },
+          {
+            "id": "log",
+            "label": "Stan logu",
+            "unit": "NM",
+            "value": 83,
+            "tolerance": 0.1
+          },
+          {
+            "id": "kr",
+            "label": "KR",
+            "unit": "deg",
+            "value": 315.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "km",
+            "label": "KM",
+            "unit": "deg",
+            "value": 313.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kk",
+            "label": "KK",
+            "unit": "deg",
+            "value": 304.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kdd",
+            "label": "KDd",
+            "unit": "deg",
+            "value": 317.0,
+            "tolerance": 1.0
+          }
+        ]
+      },
+      {
+        "id": "step-007",
+        "type": "dead_reckoning_leg",
+        "title": "Narysuj trzeci odcinek zliczeniowy",
+        "instruction": "Start: zaakceptowana PZ 1312\nKurs: użyj KDd obliczonego w poprzednim kroku\nDroga: użyj drogi obliczonej w poprzednim kroku\nPo zakończeniu odcinka utwórz PZ 1536.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-004",
+        "expected_leg_id": "leg-003",
+        "expected_observation_id": null,
+        "expected_poi_id": "poi-003",
+        "tolerance_m": 500,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1,
+        "distance_value_reference": {
+          "source_step_id": "step-006",
+          "value_id": "distance"
+        },
+        "course_value_reference": {
+          "source_step_id": "step-006",
+          "value_id": "kdd"
+        }
+      },
+      {
+        "id": "step-008",
+        "type": "calculation_form",
+        "title": "Przelicz dwa namiary kompasowe",
+        "instruction": "Przelicz NK1 093° na latarnię Kirke oraz NK2 324° na latarnię Aero na namiary rzeczywiste. Oblicz również namiary odwrotne potrzebne do poprowadzenia linii pozycyjnych od obiektów.",
+        "tool_hint": "CalculationFormTool",
+        "expected_position_id": null,
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": null,
+        "tolerance_deg": null,
+        "tolerance_numeric": null,
+        "given_values": [
+          {
+            "id": "nk1",
+            "label": "NK1 – Kirke",
+            "value": "093°"
+          },
+          {
+            "id": "nk2",
+            "label": "NK2 – Aero",
+            "value": "324°"
+          },
+          {
+            "id": "variation",
+            "label": "Deklinacja 2021",
+            "value": "2°E"
+          },
+          {
+            "id": "deviation",
+            "label": "Dewiacja podczas obserwacji",
+            "value": "+1.2°"
+          }
+        ],
+        "expected_values": [
+          {
+            "id": "nr1",
+            "label": "NR1 do Kirke",
+            "unit": "deg",
+            "value": 96.2,
+            "tolerance": 1.0
+          },
+          {
+            "id": "nr2",
+            "label": "NR2 do Aero",
+            "unit": "deg",
+            "value": 327.2,
+            "tolerance": 1.0
+          },
+          {
+            "id": "reverse1",
+            "label": "Namiar odwrotny od Kirke",
+            "unit": "deg",
+            "value": 276.2,
+            "tolerance": 1.0
+          },
+          {
+            "id": "reverse2",
+            "label": "Namiar odwrotny od Aero",
+            "unit": "deg",
+            "value": 147.2,
+            "tolerance": 1.0
+          }
+        ]
+      },
+      {
+        "id": "step-009",
+        "type": "position_marker",
+        "title": "Zaznacz pozycję obserwowaną",
+        "instruction": "Wyznacz przecięcie linii pozycyjnych od latarni Kirke i Aero. Zaznacz przecięcie jako PO 1536.",
+        "tool_hint": "PositionMarkerTool",
+        "expected_position_id": "pos-005",
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500,
+        "tolerance_deg": null,
+        "tolerance_numeric": null
+      },
+      {
+        "id": "step-010",
+        "type": "calculation_form",
+        "title": "Oblicz końcowy kurs po zmianie wiatru",
+        "instruction": "Wiatr zmienia się na S. Jacht ma płynąć KDw 021°. Oblicz KR, KK oraz KDd dla końcowego etapu.",
+        "tool_hint": "CalculationFormTool",
+        "expected_position_id": null,
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": null,
+        "tolerance_deg": null,
+        "tolerance_numeric": null,
+        "given_values": [
+          {
+            "id": "wind",
+            "label": "Wiatr",
+            "value": "S"
+          },
+          {
+            "id": "kdw",
+            "label": "KDw",
+            "value": "021°"
+          },
+          {
+            "id": "variation",
+            "label": "Deklinacja 2021",
+            "value": "2°E"
+          }
+        ],
+        "expected_values": [
+          {
+            "id": "kr",
+            "label": "KR",
+            "unit": "deg",
+            "value": 24.0,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kk",
+            "label": "KK",
+            "unit": "deg",
+            "value": 21.4,
+            "tolerance": 1.0
+          },
+          {
+            "id": "kdd",
+            "label": "KDd",
+            "unit": "deg",
+            "value": 21.0,
+            "tolerance": 1.0
+          }
+        ]
+      }
+    ],
+    "observations": [
+      {
+        "id": "obs-001",
+        "type": "compass_bearing",
+        "poi_id": "poi-004",
+        "time": "2021-04-10T15:36:00+02:00",
+        "bearing_compass_deg": 93.0,
+        "bearing_true_deg": 96.2
+      },
+      {
+        "id": "obs-002",
+        "type": "compass_bearing",
+        "poi_id": "poi-005",
+        "time": "2021-04-10T15:36:00+02:00",
+        "bearing_compass_deg": 324.0,
+        "bearing_true_deg": 327.2
+      }
+    ],
+    "comment": "Współrzędne latarni i pław są demonstracyjne. Kursy i pozycje przyjęto dla przykładowej tabeli dewiacji oraz założenia braku prądu."
+  },
+  "poi": [
+    {
+      "id": "poi-001",
+      "name": "Latarnia Tunø",
+      "type": "lighthouse",
+      "description": "Oc.WRG.5s 31m 12/9M; współrzędne demonstracyjne.",
+      "lat": 55.940285,
+      "lon": 10.727369
+    },
+    {
+      "id": "poi-002",
+      "name": "Pława Fl.R.3s",
+      "type": "lateral_mark",
+      "description": "Pława mijana prawą burtą o 13:12; współrzędne demonstracyjne.",
+      "lat": 55.865366,
+      "lon": 10.633339
+    },
+    {
+      "id": "poi-003",
+      "name": "Zachodnia pława kardynalna",
+      "type": "cardinal_buoy",
+      "description": "Pława mijana przed wykonaniem namiarów; współrzędne demonstracyjne.",
+      "lat": 55.957153,
+      "lon": 10.495645
+    },
+    {
+      "id": "poi-004",
+      "name": "Latarnia Kirke na Tunø",
+      "type": "lighthouse",
+      "description": "Obiekt dla NK1 093°; współrzędne demonstracyjne.",
+      "lat": 55.950774,
+      "lon": 10.694246
+    },
+    {
+      "id": "poi-005",
+      "name": "Latarnia Aero",
+      "type": "lighthouse",
+      "description": "Fl.2s 300m 10M (2vert); obiekt dla NK2 324°; współrzędne demonstracyjne.",
+      "lat": 56.133238,
+      "lon": 10.263376
+    }
+  ]
+}

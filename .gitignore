@@ -1,0 +1,68 @@
+# Build directories
+/build/
+/build-local/
+/cmake-build-*/
+/out/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+compile_commands.json
+install_manifest.txt
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Generated plugin/package artifacts
+*.pkg
+*.deb
+*.rpm
+*.tar.gz
+*.zip
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Localization build output
+*.mo
+.venv-schema/
+
+# Backup and conflict files
+*.bak
+*.backup
+*.orig
+*.rej
+*.before-*
+*.before_*
+
+# Local project dumps
+/project_dump*.txt
+/windows_build_inspection.txt
+/windows_template_inspection.txt

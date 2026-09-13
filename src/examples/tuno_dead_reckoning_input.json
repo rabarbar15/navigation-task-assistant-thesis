@@ -1,0 +1,45 @@
+{
+  "schema_version": "draft-1",
+  "title": "Tunø generated dead reckoning task",
+  "description": "Generated task for testing JSON authoring workflow.",
+  "author": "UJ 2026",
+  "chart": {
+    "file_name": "demo",
+    "bounds": {
+      "north_lat_deg": 56.0,
+      "south_lat_deg": 55.433333,
+      "west_lon_deg": 9.8,
+      "east_lon_deg": 11.25
+    },
+    "margins": {
+      "top": 2.0,
+      "bottom": 2.0,
+      "left": 2.0,
+      "right": 2.0
+    }
+  },
+  "start": {
+    "id": "pos-001",
+    "label": "PZ 0848",
+    "lat": 55.668333,
+    "lon": 10.106667,
+    "position_txt": "55°40.100'N 010°06.400'E"
+  },
+  "legs": [
+    {
+      "course_deg": 66.0,
+      "distance_nm": 15.5,
+      "title": "First dead reckoning position"
+    },
+    {
+      "course_deg": 90.0,
+      "distance_nm": 5.0,
+      "title": "Second dead reckoning position"
+    }
+  ],
+  "tolerances": {
+    "position_m": 500,
+    "course_deg": 1.0,
+    "distance_nm": 0.1
+  }
+}

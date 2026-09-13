@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0.0",
+  "task": {
+    "meta": {
+      "title": "THIS STEP WAS LOADED FROM JSON\nTunø dead reckoning exercise",
+      "desc": "Demo task loaded from JSON.",
+      "author": "UJ 2026",
+      "content_md": "Start from PZ 0848 and draw KR 066° for 15.5 nautical miles."
+    },
+    "chart": {
+      "file_name": "demo",
+      "bounds": {
+        "north_lat_deg": 56.0,
+        "south_lat_deg": 55.433333,
+        "west_lon_deg": 9.8,
+        "east_lon_deg": 11.25
+      },
+      "margins": {
+        "top": 2.0,
+        "bottom": 2.0,
+        "left": 2.0,
+        "right": 2.0
+      }
+    }
+  },
+  "solution": {
+    "positions": [
+      {
+        "id": "pos-001",
+        "label": "PZ 0848",
+        "type": "start",
+        "time": null,
+        "position": {
+          "lat": 55.668333,
+          "lon": 10.106667,
+          "position_txt": "55°40.100'N 010°06.400'E"
+        },
+        "source": "Initial position from task statement"
+      },
+      {
+        "id": "pos-002",
+        "label": "PZ after 15.5 Mm",
+        "type": "dead_reckoning",
+        "time": null,
+        "position": {
+          "lat": 55.773336,
+          "lon": 10.525398,
+          "position_txt": "55°46.400'N 010°31.524'E"
+        },
+        "source": "Calculated from leg-001"
+      }
+    ],
+    "legs": [
+      {
+        "id": "leg-001",
+        "from_position_id": "pos-001",
+        "to_position_id": "pos-002",
+        "navigation_type": "dead_reckoning",
+        "distance_nm": 15.5,
+        "course_over_ground_deg": 66.0
+      }
+    ],
+    "steps": [
+      {
+        "id": "step-001",
+        "type": "position_marker",
+        "title": "Mark start position (LOADED)",
+        "instruction": "Mark position PZ 0848 on the chart.\nUse the Observed Position tool.",
+        "tool_hint": "PositionMarkerTool",
+        "expected_position_id": "pos-001",
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500,
+        "tolerance_deg": null,
+        "tolerance_numeric": null
+      },
+      {
+        "id": "step-002",
+        "type": "dead_reckoning_leg",
+        "title": "Dead reckoning position (LOADED)",
+        "instruction": "From: PZ 0848\nCourse: KR 066°\nDistance: 15.5 Mm\nGoal: mark dead reckoning position.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-002",
+        "expected_leg_id": "leg-001",
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1
+      }
+    ],
+    "observations": [],
+    "comment": null
+  },
+  "poi": []
+}

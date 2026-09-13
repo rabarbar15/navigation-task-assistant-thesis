@@ -1,0 +1,7 @@
+Close OpenCPN before continuing.
+
+The installer places task_assistant_pi.dll in:
+
+%LOCALAPPDATA%\opencpn\plugins
+
+No administrator privileges are required.

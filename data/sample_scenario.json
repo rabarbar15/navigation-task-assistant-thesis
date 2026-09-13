@@ -1,0 +1,19 @@
+{
+  "id": "sample1",
+  "title": "Przykładowe zadanie nawigacyjne",
+  "startStepId": "step1",
+  "steps": {
+    "step1": {
+      "kind": "numeric",
+      "prompt": "Oblicz KDD dla KK=066° (przykład)",
+      "rule": { "numericTarget": 70.0, "numericTolerance": 1.0 },
+      "next": ["step2"]
+    },
+    "step2": {
+      "kind": "mapclick",
+      "prompt": "Wskaż pławę charakterystyczną",
+      "rule": { "targetLatitude": 54.0, "targetLongitude": 18.0, "spatialToleranceMeters": 200.0 },
+      "next": []
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "poi": [],
+  "schema_version": "2.0.0",
+  "solution": {
+    "comment": "Reference solution for calculation form testing.",
+    "legs": [],
+    "positions": [
+      {
+        "id": "pos-001",
+        "label": "Reference position",
+        "position": {
+          "lat": 55.668333,
+          "lon": 10.106667
+        }
+      }
+    ],
+    "steps": [
+      {
+        "expected_values": [
+          {
+            "id": "value-001",
+            "label": "True course",
+            "tolerance": 1.0,
+            "unit": "deg",
+            "value": 65.0,
+            "value_type": "number"
+          },
+          {
+            "id": "value-002",
+            "label": "Distance",
+            "tolerance": 0.1,
+            "unit": "NM",
+            "value": 15.5,
+            "value_type": "distance"
+          }
+        ],
+        "id": "step-001",
+        "instruction": "Enter the calculated true course and distance.",
+        "show_expected_to_user": false,
+        "title": "Calculate course and distance",
+        "tool_hint": "CalculationFormTool",
+        "type": "calculation_form"
+      }
+    ]
+  },
+  "task": {
+    "chart": {
+      "bounds": {
+        "east_lon_deg": 10.8,
+        "north_lat_deg": 56.0,
+        "south_lat_deg": 55.5,
+        "west_lon_deg": 9.9
+      },
+      "margins": {
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "top": 0.0
+      }
+    },
+    "meta": {
+      "author": "UJ 2026",
+      "content_md": "Calculate the true course and distance, then enter both results.",
+      "desc": "Demonstration of a calculation form student step.",
+      "title": "Calculation form demonstration"
+    },
+    "navigation": {
+      "compass_deviation_table": [],
+      "leeway": {},
+      "magnetic_variation_list": [
+        {
+          "annual_change_deg": 0.1,
+          "base_deg": 4.0,
+          "base_year": 2026,
+          "lat": 55.668333,
+          "lon": 10.106667,
+          "range_nm": 50.0
+        }
+      ],
+      "timezone": {
+        "name": "Europe/Warsaw",
+        "offset": "+02:00"
+      }
+    }
+  }
+}

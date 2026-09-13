@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0.0",
+  "task": {
+    "meta": {
+      "title": "Anholt generated dead reckoning exercise",
+      "desc": "Generated dead reckoning task with three course-line legs.",
+      "author": "UJ 2026",
+      "content_md": "Start from PZ 0915 = 55°36.900'N 010°02.700'E. Draw KR 042° for 9.0 nautical miles. Draw KR 108° for 7.5 nautical miles. Draw KR 174° for 5.0 nautical miles."
+    },
+    "chart": {
+      "file_name": "demo",
+      "bounds": {
+        "north_lat_deg": 56.0,
+        "south_lat_deg": 55.433333,
+        "west_lon_deg": 9.8,
+        "east_lon_deg": 11.25
+      },
+      "margins": {
+        "top": 2.0,
+        "bottom": 2.0,
+        "left": 2.0,
+        "right": 2.0
+      }
+    }
+  },
+  "solution": {
+    "positions": [
+      {
+        "id": "pos-001",
+        "label": "PZ 0915",
+        "type": "start",
+        "time": null,
+        "position": {
+          "lat": 55.615,
+          "lon": 10.045,
+          "position_txt": "55°36.900'N 010°02.700'E"
+        },
+        "source": "Initial position from task input"
+      },
+      {
+        "id": "pos-002",
+        "label": "PZ after leg 1",
+        "type": "dead_reckoning",
+        "time": null,
+        "position": {
+          "lat": 55.726397,
+          "lon": 10.222857,
+          "position_txt": "55°43.584'N 010°13.371'E"
+        },
+        "source": "Calculated from leg-001"
+      },
+      {
+        "id": "pos-003",
+        "label": "PZ after leg 2",
+        "type": "dead_reckoning",
+        "time": null,
+        "position": {
+          "lat": 55.687796,
+          "lon": 10.433714,
+          "position_txt": "55°41.268'N 010°26.023'E"
+        },
+        "source": "Calculated from leg-002"
+      },
+      {
+        "id": "pos-004",
+        "label": "PZ after leg 3",
+        "type": "dead_reckoning",
+        "time": null,
+        "position": {
+          "lat": 55.604975,
+          "lon": 10.44914,
+          "position_txt": "55°36.298'N 010°26.948'E"
+        },
+        "source": "Calculated from leg-003"
+      }
+    ],
+    "legs": [
+      {
+        "id": "leg-001",
+        "from_position_id": "pos-001",
+        "to_position_id": "pos-002",
+        "navigation_type": "dead_reckoning",
+        "distance_nm": 9.0,
+        "course_over_ground_deg": 42.0
+      },
+      {
+        "id": "leg-002",
+        "from_position_id": "pos-002",
+        "to_position_id": "pos-003",
+        "navigation_type": "dead_reckoning",
+        "distance_nm": 7.5,
+        "course_over_ground_deg": 108.0
+      },
+      {
+        "id": "leg-003",
+        "from_position_id": "pos-003",
+        "to_position_id": "pos-004",
+        "navigation_type": "dead_reckoning",
+        "distance_nm": 5.0,
+        "course_over_ground_deg": 174.0
+      }
+    ],
+    "steps": [
+      {
+        "id": "step-001",
+        "type": "position_marker",
+        "title": "Mark start position",
+        "instruction": "Mark start position PZ 0915 on the chart.\nCoordinates: 55°36.900'N 010°02.700'E\nUse the Position Marker tool.",
+        "tool_hint": "PositionMarkerTool",
+        "expected_position_id": "pos-001",
+        "expected_leg_id": null,
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500.0,
+        "tolerance_deg": null,
+        "tolerance_numeric": null
+      },
+      {
+        "id": "step-002",
+        "type": "dead_reckoning_leg",
+        "title": "First dead reckoning position",
+        "instruction": "From: previous accepted position\nCourse: KR 042°\nDistance: 9.0 Mm\nGoal: mark dead reckoning position.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-002",
+        "expected_leg_id": "leg-001",
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500.0,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1
+      },
+      {
+        "id": "step-003",
+        "type": "dead_reckoning_leg",
+        "title": "Second dead reckoning position",
+        "instruction": "From: previous accepted position\nCourse: KR 108°\nDistance: 7.5 Mm\nGoal: mark dead reckoning position.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-003",
+        "expected_leg_id": "leg-002",
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500.0,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1
+      },
+      {
+        "id": "step-004",
+        "type": "dead_reckoning_leg",
+        "title": "Third dead reckoning position",
+        "instruction": "From: previous accepted position\nCourse: KR 174°\nDistance: 5.0 Mm\nGoal: mark dead reckoning position.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-004",
+        "expected_leg_id": "leg-003",
+        "expected_observation_id": null,
+        "expected_poi_id": null,
+        "tolerance_m": 500.0,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1
+      }
+    ],
+    "observations": [],
+    "comment": null
+  },
+  "poi": []
+}

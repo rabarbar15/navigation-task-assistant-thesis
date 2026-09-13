@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.0.0",
+  "task": {
+    "meta": {
+      "title": "THIS STEP WAS LOADED FROM JSON\nTunø three-step dead reckoning exercise",
+      "desc": "Three-step demo task loaded from JSON.",
+      "author": "UJ 2026",
+      "content_md": "Start from PZ 0848, draw KR 066° for 15.5 nautical miles, then draw KR 090° for 5.0 nautical miles."
+    },
+    "navigation": {
+      "timezone": {
+        "name": "Europe/Warsaw",
+        "offset": "+01:00"
+      },
+      "magnetic_variation_list": [
+        {
+          "base_deg": 4.0,
+          "base_year": 2026,
+          "annual_change_deg": 0.1,
+          "lat": 55.6,
+          "lon": 10.1,
+          "range_nm": 50.0
+        }
+      ],
+      "compass_deviation_table": [],
+      "leeway": {
+      "close_hauled": {
+        "range": {
+          "min_deg": 0.0,
+          "max_deg": 45.0
+        },
+        "value_deg": 4.0
+      },
+      "beam_reach": {
+        "range": {
+          "min_deg": 45.0,
+          "max_deg": 90.0
+        },
+        "value_deg": 3.0
+      },
+      "broad_reach": {
+        "range": {
+          "min_deg": 90.0,
+          "max_deg": 135.0
+        },
+        "value_deg": 2.0
+      },
+      "running": {
+        "range": {
+          "min_deg": 135.0,
+          "max_deg": 180.0
+        },
+        "value_deg": 1.0
+      }
+    }
+    },
+    "chart": {
+      "file_name": "demo",
+      "bounds": {
+        "north_lat_deg": 56.0,
+        "south_lat_deg": 55.433333,
+        "west_lon_deg": 9.8,
+        "east_lon_deg": 11.25
+      },
+      "margins": {
+        "top": 2.0,
+        "bottom": 2.0,
+        "left": 2.0,
+        "right": 2.0
+      }
+    }
+  },
+  "poi": [],
+  "solution": {
+    "comment": "Reference solution for the demo navigation task.",
+    "positions": [
+      {
+        "id": "pos-001",
+        "label": "PZ 0848",
+        "position": {
+          "lat": 55.668333,
+          "lon": 10.106667
+        }
+      },
+      {
+        "id": "pos-002",
+        "label": "PZ after 15.5 Mm",
+        "position": {
+          "lat": 55.773336,
+          "lon": 10.525398
+        }
+      },
+      {
+        "id": "pos-003",
+        "label": "PZ after second leg",
+        "position": {
+          "lat": 55.773336,
+          "lon": 10.673455
+        }
+      }
+    ],
+    "legs": [
+      {
+        "id": "leg-001",
+        "from_position_id": "pos-001",
+        "to_position_id": "pos-002",
+        "course_over_ground_deg": 66.0,
+        "distance_nm": 15.5
+      },
+      {
+        "id": "leg-002",
+        "from_position_id": "pos-002",
+        "to_position_id": "pos-003",
+        "course_over_ground_deg": 90.0,
+        "distance_nm": 5.0
+      }
+    ],
+    "steps": [
+      {
+        "id": "step-001",
+        "type": "position_marker",
+        "title": "Mark start position (LOADED)",
+        "instruction": "Mark position PZ 0848 on the chart.\nUse the Position Marker tool.",
+        "tool_hint": "PositionMarkerTool",
+        "expected_position_id": "pos-001",
+        "tolerance_m": 500.0,
+        "show_expected_to_user": false
+      },
+      {
+        "id": "step-002",
+        "type": "dead_reckoning_leg",
+        "title": "First dead reckoning position (LOADED)",
+        "instruction": "From: accepted PZ 0848\nCourse: KR 066°\nDistance: 15.5 Mm\nGoal: mark dead reckoning position.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-002",
+        "expected_leg_id": "leg-001",
+        "locked_start_position_id": "pos-001",
+        "expected_angle_deg": 66.0,
+        "tolerance_m": 500.0,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1,
+        "show_expected_to_user": true
+      },
+      {
+        "id": "step-003",
+        "type": "dead_reckoning_leg",
+        "title": "Second dead reckoning position (LOADED)",
+        "instruction": "From: previous accepted position\nCourse: KR 090°\nDistance: 5.0 Mm\nGoal: mark next dead reckoning position.",
+        "tool_hint": "CourseLineTool",
+        "expected_position_id": "pos-003",
+        "expected_leg_id": "leg-002",
+        "locked_start_position_id": "pos-002",
+        "expected_angle_deg": 90.0,
+        "tolerance_m": 500.0,
+        "tolerance_deg": 1.0,
+        "tolerance_numeric": 0.1,
+        "show_expected_to_user": false
+      }
+    ]
+  }
+}

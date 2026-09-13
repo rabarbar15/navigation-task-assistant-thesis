@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.0.0",
+  "task": {
+    "meta": {
+      "title": "Bearing Line runtime test",
+      "desc": "Single-step test of a bearing line from a navigation object.",
+      "author": "UJ 2026",
+      "content_md": "Plot an observed bearing of 045° to the test lighthouse."
+    },
+    "navigation": {
+      "timezone": {
+        "name": "Europe/Warsaw",
+        "offset": "+01:00"
+      },
+      "magnetic_variation_list": [
+        {
+          "base_deg": 4.0,
+          "base_year": 2026,
+          "annual_change_deg": 0.1,
+          "lat": 55.6,
+          "lon": 10.1,
+          "range_nm": 50.0
+        }
+      ],
+      "compass_deviation_table": [],
+      "leeway": {}
+    },
+    "chart": {
+      "file_name": "demo",
+      "bounds": {
+        "north_lat_deg": 56.0,
+        "south_lat_deg": 55.433333,
+        "west_lon_deg": 9.8,
+        "east_lon_deg": 11.25
+      },
+      "margins": {
+        "top": 2.0,
+        "bottom": 2.0,
+        "left": 2.0,
+        "right": 2.0
+      }
+    }
+  },
+  "poi": [
+    {
+      "id": "poi-bearing-001",
+      "name": "Test lighthouse",
+      "type": "lighthouse",
+      "description": "Navigation object used for the Bearing Line test.",
+      "lat": 55.7166665,
+      "lon": 10.525
+    }
+  ],
+  "solution": {
+    "comment": "Reference solution for the demo navigation task.",
+    "positions": [
+      {
+        "id": "pos-001",
+        "label": "PZ 0848",
+        "position": {
+          "lat": 55.668333,
+          "lon": 10.106667
+        }
+      },
+      {
+        "id": "pos-002",
+        "label": "PZ after 15.5 Mm",
+        "position": {
+          "lat": 55.773336,
+          "lon": 10.525398
+        }
+      },
+      {
+        "id": "pos-003",
+        "label": "PZ after second leg",
+        "position": {
+          "lat": 55.773336,
+          "lon": 10.673455
+        }
+      }
+    ],
+    "legs": [
+      {
+        "id": "leg-001",
+        "from_position_id": "pos-001",
+        "to_position_id": "pos-002",
+        "course_over_ground_deg": 66.0,
+        "distance_nm": 15.5
+      },
+      {
+        "id": "leg-002",
+        "from_position_id": "pos-002",
+        "to_position_id": "pos-003",
+        "course_over_ground_deg": 90.0,
+        "distance_nm": 5.0
+      }
+    ],
+    "steps": [
+      {
+        "id": "step-bearing-001",
+        "type": "bearing_line",
+        "title": "Plot the bearing line",
+        "instruction": "The observed true bearing from the vessel to the lighthouse is 045°. Plot the corresponding line of position from the lighthouse.",
+        "tool_hint": "BearingLineTool",
+        "expected_poi_id": "poi-bearing-001",
+        "expected_angle_deg": 45.0,
+        "tolerance_m": 100.0,
+        "tolerance_deg": 2.0,
+        "show_expected_to_user": true,
+        "expected_observation_id": "obs-bearing-001"
+      }
+    ]
+  }
+}

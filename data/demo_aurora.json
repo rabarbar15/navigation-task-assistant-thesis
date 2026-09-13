@@ -1,0 +1,343 @@
+{
+  "schema_version": "2.0.0",
+  "task": {
+    "meta": {
+      "title": "Wachta Aurora — dwa kursy i kontrola z namiarów",
+      "desc": "Osiem kroków na Bałtyku: kurs kompasowy → rzeczywisty, droga z czasu, dwa odcinki zliczenia i pozycja z dwóch namiarów.",
+      "author": "Navigation Task Assistant — zadanie demonstracyjne",
+      "content_md": "WACHTA AURORA — KONTROLA POZYCJI NA BAŁTYKU\n\nJesteś nawigatorem jednostki szkoleniowej Aurora. Twoim celem jest doprowadzenie jej do sektora pomiarowego i sprawdzenie pozycji po zmianie kursu. Czas wykonania ćwiczenia: około 15–25 minut.\n\nDANE DO ZLICZENIA\nData: 11 września 2026. Wszystkie godziny w UTC.\n08:00 — pozycja startowa: 54°48.000′N, 018°42.000′E.\n08:00–08:30 — KK 056°, prędkość 6 węzłów.\n08:30–08:50 — KK 106°, prędkość 6 węzłów.\nDewiacja kompasu: +2° (E). Deklinacja: +4° (E), stała na potrzeby tego ćwiczenia. Do zliczenia przyjmij brak prądu i dryfu.\nKR = KK + δ + d; S [Mm] = V [węzły] × czas [min]/60.\n\nKONTROLA O 08:50\nWykonano dwa jednoczesne namiary rzeczywiste ze statku:\n• boja ALFA: NR 045°;\n• boja BRAVO: NR 315°.\nBoje są fikcyjnymi obiektami ćwiczebnymi, zaznaczonymi jako POI we wtyczce. Nie szukaj ich nazw w bazie obiektów mapy. Namiary są już rzeczywiste — nie dodawaj do nich deklinacji ani dewiacji. Narzędzie przyjmuje namiar ze statku na obiekt i wyznacza kierunek odwrotny od obiektu.\n\nZADANIE\nZaznacz pozycję startową, oblicz i wykreśl oba odcinki. Następnie wykreśl obie linie namiaru i zaznacz ich przecięcie jako PO 0850. Porównaj ją z PZ 0850: czy zgodność namiarów potwierdza dokładnie wynik zliczenia? Niewielka różnica jest celową częścią ćwiczenia.\n\nMożesz korzystać z trójkątów i cyrkla nawigacyjnego. Tryb z podpowiedziami ocenia każdy krok, a tryb samodzielny odkłada ocenę do końca."
+    },
+    "navigation": {
+      "timezone": {
+        "name": "UTC",
+        "offset": "+00:00"
+      },
+      "magnetic_variation_list": [
+        {
+          "base_deg": 4.0,
+          "base_year": 2026,
+          "annual_change_deg": 0.0,
+          "lat": 54.8,
+          "lon": 18.7,
+          "range_nm": 30.0
+        }
+      ],
+      "compass_deviation_table": [
+        {
+          "heading_deg": 0,
+          "deviation_deg": 2.0
+        },
+        {
+          "heading_deg": 45,
+          "deviation_deg": 2.0
+        },
+        {
+          "heading_deg": 90,
+          "deviation_deg": 2.0
+        },
+        {
+          "heading_deg": 135,
+          "deviation_deg": 2.0
+        },
+        {
+          "heading_deg": 180,
+          "deviation_deg": 2.0
+        },
+        {
+          "heading_deg": 225,
+          "deviation_deg": 2.0
+        },
+        {
+          "heading_deg": 270,
+          "deviation_deg": 2.0
+        },
+        {
+          "heading_deg": 315,
+          "deviation_deg": 2.0
+        }
+      ],
+      "leeway": {
+        "close_hauled": {
+          "range": {
+            "min_deg": 0.0,
+            "max_deg": 45.0
+          },
+          "value_deg": 0.0
+        },
+        "beam_reach": {
+          "range": {
+            "min_deg": 45.0,
+            "max_deg": 90.0
+          },
+          "value_deg": 0.0
+        },
+        "broad_reach": {
+          "range": {
+            "min_deg": 90.0,
+            "max_deg": 135.0
+          },
+          "value_deg": 0.0
+        },
+        "running": {
+          "range": {
+            "min_deg": 135.0,
+            "max_deg": 180.0
+          },
+          "value_deg": 0.0
+        }
+      }
+    },
+    "chart": {
+      "file_name": "Baltyk — sektor cwiczebny Aurora",
+      "bounds": {
+        "north_lat_deg": 54.88,
+        "south_lat_deg": 54.76,
+        "west_lon_deg": 18.63,
+        "east_lon_deg": 18.92
+      },
+      "margins": {
+        "top": 0.5,
+        "bottom": 0.5,
+        "left": 0.5,
+        "right": 0.5
+      }
+    }
+  },
+  "poi": [
+    {
+      "id": "poi-001",
+      "name": "ALFA",
+      "type": "buoy",
+      "description": "Fikcyjna boja ćwiczebna do kontroli pozycji z namiarów.",
+      "lat": 54.844342513069314,
+      "lon": 18.890892508627438
+    },
+    {
+      "id": "poi-002",
+      "name": "BRAVO",
+      "type": "buoy",
+      "description": "Fikcyjna boja ćwiczebna do kontroli pozycji z namiarów.",
+      "lat": 54.844342513069314,
+      "lon": 18.768224663007473
+    }
+  ],
+  "solution": {
+    "comment": "Wzorzec instruktora: KR1 = 062°, S1 = 3.00 Mm; KR2 = 112°, S2 = 2.00 Mm. PO 0850 jest przesunięta o 0.12 Mm na kierunku 190° względem PZ 0850. Namiary przecinają się pod kątem 90°. Współrzędne obliczono loksodromicznie.",
+    "positions": [
+      {
+        "id": "pos-001",
+        "label": "PZ 0800",
+        "position": {
+          "lat": 54.8,
+          "lon": 18.7
+        }
+      },
+      {
+        "id": "pos-002",
+        "label": "PZ 0830",
+        "position": {
+          "lat": 54.823457759503704,
+          "lon": 18.776557883081043
+        }
+      },
+      {
+        "id": "pos-003",
+        "label": "PZ 0850",
+        "position": {
+          "lat": 54.81097928785825,
+          "lon": 18.830160821603695
+        }
+      },
+      {
+        "id": "pos-004",
+        "label": "PO 0850",
+        "position": {
+          "lat": 54.809010999658604,
+          "lon": 18.829558585817455
+        }
+      }
+    ],
+    "legs": [
+      {
+        "id": "leg-001",
+        "from_position_id": "pos-001",
+        "to_position_id": "pos-002",
+        "course_over_ground_deg": 62,
+        "distance_nm": 3
+      },
+      {
+        "id": "leg-002",
+        "from_position_id": "pos-002",
+        "to_position_id": "pos-003",
+        "course_over_ground_deg": 112,
+        "distance_nm": 2
+      }
+    ],
+    "steps": [
+      {
+        "id": "step-001",
+        "type": "position_marker",
+        "title": "Początek wachty — PZ 0800",
+        "instruction": "Zaznacz pozycję 54°48.000′N, 018°42.000′E. To początek pierwszego odcinka. Użyj narzędzia zaznaczania pozycji; możesz przybliżyć mapę.",
+        "tool_hint": "PositionMarkerTool",
+        "show_expected_to_user": false,
+        "expected_position_id": "pos-001",
+        "tolerance_m": 150,
+        "display": {
+          "show_result_label": true,
+          "result_label": "PZ 0800"
+        }
+      },
+      {
+        "id": "step-002",
+        "type": "calculation_form",
+        "title": "Oblicz pierwszy kurs i drogę",
+        "instruction": "Kurs kompasowy KK = 056°, dewiacja δ = +2°, deklinacja d = +4°. Oblicz kurs rzeczywisty: KR = KK + δ + d. Przy prędkości 6 węzłów oblicz drogę przebytą w 30 minut: S = V × t/60. Wpisz kurs w stopniach i drogę w Mm. Te odpowiedzi zostaną użyte w następnym kroku.",
+        "tool_hint": "CalculationFormTool",
+        "show_expected_to_user": false,
+        "expected_values": [
+          {
+            "id": "value-course",
+            "label": "Kurs rzeczywisty KR",
+            "unit": "deg",
+            "value": 62,
+            "tolerance": 0.5,
+            "value_type": "course_bearing"
+          },
+          {
+            "id": "value-distance",
+            "label": "Droga S",
+            "unit": "NM",
+            "value": 3,
+            "tolerance": 0.05,
+            "value_type": "distance"
+          }
+        ]
+      },
+      {
+        "id": "step-003",
+        "type": "dead_reckoning_leg",
+        "title": "Wykreśl odcinek 1 — PZ 08:30",
+        "instruction": "Zacznij od zaakceptowanej pozycji PZ 0800. Użyj kursu i drogi ze swoich obliczeń, aby wykreślić cały odcinek i wyznaczyć pozycję zliczoną na godzinę 08:30.",
+        "tool_hint": "CourseLineTool",
+        "show_expected_to_user": false,
+        "expected_position_id": "pos-002",
+        "expected_leg_id": "leg-001",
+        "locked_start_position_id": "pos-001",
+        "course_line_mode": "full_leg",
+        "tolerance_m": 150,
+        "tolerance_deg": 1,
+        "tolerance_numeric": 0.1,
+        "course_value_reference": {
+          "source_step_id": "step-002",
+          "value_id": "value-course"
+        },
+        "distance_value_reference": {
+          "source_step_id": "step-002",
+          "value_id": "value-distance"
+        },
+        "display": {
+          "show_result_label": true,
+          "result_label": "PZ 0830"
+        }
+      },
+      {
+        "id": "step-004",
+        "type": "calculation_form",
+        "title": "Zmiana kursu — oblicz drugi odcinek",
+        "instruction": "Kurs kompasowy KK = 106°, dewiacja δ = +2°, deklinacja d = +4°. Oblicz kurs rzeczywisty: KR = KK + δ + d. Przy prędkości 6 węzłów oblicz drogę przebytą w 20 minut: S = V × t/60. Wpisz kurs w stopniach i drogę w Mm. Te odpowiedzi zostaną użyte w następnym kroku.",
+        "tool_hint": "CalculationFormTool",
+        "show_expected_to_user": false,
+        "expected_values": [
+          {
+            "id": "value-course",
+            "label": "Kurs rzeczywisty KR",
+            "unit": "deg",
+            "value": 112,
+            "tolerance": 0.5,
+            "value_type": "course_bearing"
+          },
+          {
+            "id": "value-distance",
+            "label": "Droga S",
+            "unit": "NM",
+            "value": 2,
+            "tolerance": 0.05,
+            "value_type": "distance"
+          }
+        ]
+      },
+      {
+        "id": "step-005",
+        "type": "dead_reckoning_leg",
+        "title": "Wykreśl odcinek 2 — PZ 08:50",
+        "instruction": "Zacznij od zaakceptowanej pozycji PZ 0830. Użyj kursu i drogi ze swoich obliczeń, aby wykreślić cały odcinek i wyznaczyć pozycję zliczoną na godzinę 08:50.",
+        "tool_hint": "CourseLineTool",
+        "show_expected_to_user": false,
+        "expected_position_id": "pos-003",
+        "expected_leg_id": "leg-002",
+        "locked_start_position_id": "pos-002",
+        "course_line_mode": "full_leg",
+        "tolerance_m": 150,
+        "tolerance_deg": 1,
+        "tolerance_numeric": 0.1,
+        "course_value_reference": {
+          "source_step_id": "step-004",
+          "value_id": "value-course"
+        },
+        "distance_value_reference": {
+          "source_step_id": "step-004",
+          "value_id": "value-distance"
+        },
+        "display": {
+          "show_result_label": true,
+          "result_label": "PZ 0850"
+        }
+      },
+      {
+        "id": "step-006",
+        "type": "bearing_line",
+        "title": "Pierwszy namiar — boja ALFA",
+        "instruction": "O 08:50 namiar rzeczywisty ze statku na boję ALFA wynosi 045°. Wykreśl linię namiaru. Wpisz 045°, nie namiar odwrotny; obiekt jest wskazany przez zadanie. Nie stosuj poprawek kompasowych.",
+        "tool_hint": "BearingLineTool",
+        "show_expected_to_user": false,
+        "expected_poi_id": "poi-001",
+        "expected_observation_id": "obs-001",
+        "expected_angle_deg": 45,
+        "tolerance_m": 100,
+        "tolerance_deg": 1
+      },
+      {
+        "id": "step-007",
+        "type": "bearing_line",
+        "title": "Drugi namiar — boja BRAVO",
+        "instruction": "Jednocześnie z pierwszym pomiarem otrzymano namiar rzeczywisty 315° na boję BRAVO. Wykreśl drugą linię namiaru i pozostaw obie linie na mapie.",
+        "tool_hint": "BearingLineTool",
+        "show_expected_to_user": false,
+        "expected_poi_id": "poi-002",
+        "expected_observation_id": "obs-002",
+        "expected_angle_deg": 315,
+        "tolerance_m": 100,
+        "tolerance_deg": 1
+      },
+      {
+        "id": "step-008",
+        "type": "bearing_fix",
+        "title": "Kontrola pozycji — PO 0850",
+        "instruction": "Zaznacz przecięcie dwóch zaakceptowanych linii namiarów jako pozycję obserwowaną PO 0850. Korzystaj z linii na mapie, nie z końca odcinka zliczenia. Po zatwierdzeniu porównaj PO i PZ 0850, np. cyrklem nawigacyjnym. Różnica pokazuje, dlaczego zliczenie warto sprawdzać obserwacjami.",
+        "tool_hint": "BearingFixTool",
+        "show_expected_to_user": false,
+        "expected_position_id": "pos-004",
+        "source_observation_ids": [
+          "obs-001",
+          "obs-002"
+        ],
+        "tolerance_m": 100,
+        "display": {
+          "show_result_label": true,
+          "result_label": "PO 0850"
+        }
+      }
+    ]
+  }
+}

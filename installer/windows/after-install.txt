@@ -1,0 +1,13 @@
+Installation completed.
+
+Next:
+1. Start OpenCPN.
+2. Open Options.
+3. Open Plugins.
+4. Find Navigation Task Assistant.
+5. Select Enable.
+
+Do not use OpenCPN's Import plugin command for the DLL.
+
+Repair only: after a failed plugin load, close OpenCPN and remove matching task_assistant_pi files from:
+C:\ProgramData\opencpn\load_stamps
