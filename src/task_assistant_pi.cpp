@@ -2250,7 +2250,49 @@ bool TaskAssistantPlugin::RenderGLOverlayMultiCanvas(wxGLContext* pcontext,
 
                 pageOptions.pageWidthMm = 420.0;
                 pageOptions.pageHeightMm = 297.0;
-                pageOptions.dpi = 369;
+                const wxImage& exportMosaic =
+                    m_tileChartExportController.GetMosaic();
+
+                const double availableWidthMm =
+                    pageOptions.pageWidthMm -
+                    pageOptions.leftMarginMm -
+                    pageOptions.rightMarginMm;
+
+                const double availableHeightMm =
+                    pageOptions.pageHeightMm -
+                    pageOptions.topMarginMm -
+                    pageOptions.bottomMarginMm;
+
+                const double widthDpi =
+                    static_cast<double>(
+                        exportMosaic.GetWidth()
+                    ) *
+                    25.4 /
+                    availableWidthMm;
+
+                const double heightDpi =
+                    static_cast<double>(
+                        exportMosaic.GetHeight()
+                    ) *
+                    25.4 /
+                    availableHeightMm;
+
+                const double requiredDpi =
+                    widthDpi > heightDpi
+                        ? widthDpi
+                        : heightDpi;
+
+                const int calculatedDpi =
+                    static_cast<int>(
+                        std::ceil(
+                            requiredDpi
+                        )
+                    );
+
+                pageOptions.dpi =
+                    calculatedDpi > 0
+                        ? calculatedDpi
+                        : 1;
 
                 const double latitudeSpanMinutes =
                     (

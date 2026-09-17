@@ -595,8 +595,11 @@ bool ChartLayoutRenderer::RenderPage(
 
     const double fitScale =
         std::min(
-            horizontalFit,
-            verticalFit
+            1.0,
+            std::min(
+                horizontalFit,
+                verticalFit
+            )
         );
 
     const int mapWidth =
@@ -661,11 +664,16 @@ bool ChartLayoutRenderer::RenderPage(
     wxImage scaledChart =
         chartMosaic.Copy();
 
-    scaledChart.Rescale(
-        mapWidth,
-        mapHeight,
-        wxIMAGE_QUALITY_HIGH
-    );
+    if (
+        scaledChart.GetWidth() != mapWidth ||
+        scaledChart.GetHeight() != mapHeight
+    ) {
+        scaledChart.Rescale(
+            mapWidth,
+            mapHeight,
+            wxIMAGE_QUALITY_HIGH
+        );
+    }
 
     pageImage.Paste(
         scaledChart,
