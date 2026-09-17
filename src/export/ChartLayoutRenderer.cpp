@@ -204,6 +204,86 @@ wxString FormatLongitude(
     );
 }
 
+wxString FormatPreciseLatitude(
+    double latitudeDeg
+)
+{
+    const double absoluteValue =
+        std::fabs(latitudeDeg);
+
+    int degrees =
+        static_cast<int>(
+            std::floor(absoluteValue)
+        );
+
+    double minutes =
+        (
+            absoluteValue -
+            static_cast<double>(degrees)
+        ) * 60.0;
+
+    minutes =
+        std::round(minutes * 1000.0) /
+        1000.0;
+
+    if (minutes >= 60.0) {
+        ++degrees;
+        minutes = 0.0;
+    }
+
+    const wxString hemisphere =
+        latitudeDeg >= 0.0
+            ? "N"
+            : "S";
+
+    return wxString::Format(
+        wxString::FromUTF8("%02d°%06.3f′%s"),
+        degrees,
+        minutes,
+        hemisphere
+    );
+}
+
+wxString FormatPreciseLongitude(
+    double longitudeDeg
+)
+{
+    const double absoluteValue =
+        std::fabs(longitudeDeg);
+
+    int degrees =
+        static_cast<int>(
+            std::floor(absoluteValue)
+        );
+
+    double minutes =
+        (
+            absoluteValue -
+            static_cast<double>(degrees)
+        ) * 60.0;
+
+    minutes =
+        std::round(minutes * 1000.0) /
+        1000.0;
+
+    if (minutes >= 60.0) {
+        ++degrees;
+        minutes = 0.0;
+    }
+
+    const wxString hemisphere =
+        longitudeDeg >= 0.0
+            ? "E"
+            : "W";
+
+    return wxString::Format(
+        wxString::FromUTF8("%03d°%06.3f′%s"),
+        degrees,
+        minutes,
+        hemisphere
+    );
+}
+
 wxFont CreatePixelFont(
     int pixelHeight,
     bool bold
@@ -718,6 +798,12 @@ bool ChartLayoutRenderer::RenderPage(
             options.dpi
         );
 
+    const int cornerLabelExclusionPx =
+        MmToPx(
+            18.0,
+            options.dpi
+        );
+
     dc.SetFont(
         labelFont
     );
@@ -847,18 +933,36 @@ bool ChartLayoutRenderer::RenderPage(
                 labelLeft +
                 textWidth;
 
+            const bool isAwayFromCorners =
+                x >=
+                    mapX +
+                    cornerLabelExclusionPx &&
+                x <=
+                    mapX +
+                    mapWidth -
+                    cornerLabelExclusionPx;
+
             const bool hasEnoughRoom =
                 !hasPreviousLongitudeLabel ||
                 labelLeft >=
                     previousLongitudeLabelRight +
                     minimumLongitudeLabelGap;
 
-            if (hasEnoughRoom) {
+            if (isAwayFromCorners &&
+                hasEnoughRoom) {
                 dc.DrawText(
                     label,
                     labelLeft,
                     mapY -
                         textHeight -
+                        labelOffset
+                );
+
+                dc.DrawText(
+                    label,
+                    labelLeft,
+                    mapY +
+                        mapHeight +
                         labelOffset
                 );
 
@@ -961,15 +1065,47 @@ bool ChartLayoutRenderer::RenderPage(
                 y
             );
 
-            DrawRightAlignedText(
-                dc,
-                FormatLatitude(
-                    latitudeDeg
-                ),
-                mapX -
-                    labelOffset,
-                y
-            );
+            const bool isAwayFromCorners =
+                y >=
+                    mapY +
+                    cornerLabelExclusionPx &&
+                y <=
+                    mapY +
+                    mapHeight -
+                    cornerLabelExclusionPx;
+
+            if (isAwayFromCorners) {
+                const wxString label =
+                    FormatLatitude(
+                        latitudeDeg
+                    );
+
+                DrawRightAlignedText(
+                    dc,
+                    label,
+                    mapX -
+                        labelOffset,
+                    y
+                );
+
+                int textWidth = 0;
+                int textHeight = 0;
+
+                dc.GetTextExtent(
+                    label,
+                    &textWidth,
+                    &textHeight
+                );
+
+                dc.DrawText(
+                    label,
+                    mapX +
+                        mapWidth +
+                        labelOffset,
+                    y -
+                        textHeight / 2
+                );
+            }
         }
     }
 
@@ -1142,6 +1278,98 @@ bool ChartLayoutRenderer::RenderPage(
         mapY,
         mapWidth,
         mapHeight
+    );
+
+    dc.SetFont(
+        labelFont
+    );
+
+    const wxString northLatitudeLabel =
+        FormatPreciseLatitude(
+            northLatDeg
+        );
+
+    const wxString southLatitudeLabel =
+        FormatPreciseLatitude(
+            southLatDeg
+        );
+
+    const wxString westLongitudeLabel =
+        FormatPreciseLongitude(
+            westLonDeg
+        );
+
+    const wxString eastLongitudeLabel =
+        FormatPreciseLongitude(
+            eastLonDeg
+        );
+
+    DrawRightAlignedText(
+        dc,
+        northLatitudeLabel,
+        mapX - labelOffset,
+        mapY
+    );
+
+    DrawRightAlignedText(
+        dc,
+        southLatitudeLabel,
+        mapX - labelOffset,
+        mapY + mapHeight
+    );
+
+    dc.DrawText(
+        northLatitudeLabel,
+        mapX + mapWidth + labelOffset,
+        mapY - labelFontHeight / 2
+    );
+
+    dc.DrawText(
+        southLatitudeLabel,
+        mapX + mapWidth + labelOffset,
+        mapY + mapHeight - labelFontHeight / 2
+    );
+
+    int westLongitudeWidth = 0;
+    int westLongitudeHeight = 0;
+
+    dc.GetTextExtent(
+        westLongitudeLabel,
+        &westLongitudeWidth,
+        &westLongitudeHeight
+    );
+
+    int eastLongitudeWidth = 0;
+    int eastLongitudeHeight = 0;
+
+    dc.GetTextExtent(
+        eastLongitudeLabel,
+        &eastLongitudeWidth,
+        &eastLongitudeHeight
+    );
+
+    dc.DrawText(
+        westLongitudeLabel,
+        mapX - westLongitudeWidth / 2,
+        mapY - westLongitudeHeight - labelOffset
+    );
+
+    dc.DrawText(
+        eastLongitudeLabel,
+        mapX + mapWidth - eastLongitudeWidth / 2,
+        mapY - eastLongitudeHeight - labelOffset
+    );
+
+    dc.DrawText(
+        westLongitudeLabel,
+        mapX - westLongitudeWidth / 2,
+        mapY + mapHeight + labelOffset
+    );
+
+    dc.DrawText(
+        eastLongitudeLabel,
+        mapX + mapWidth - eastLongitudeWidth / 2,
+        mapY + mapHeight + labelOffset
     );
 
     if (options.drawScaleBar) {

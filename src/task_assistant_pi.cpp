@@ -1980,6 +1980,8 @@ bool TaskAssistantPlugin::RenderGLOverlayMultiCanvas(wxGLContext* pcontext,
     m_lastViewPort = *vp;
     m_hasViewPort = true;
 
+    bool roseRenderedForTileCapture = false;
+
     const bool hasTaskCreatorPreview =
         m_taskCreatorFrame &&
         m_taskCreatorFrame->IsShown() &&
@@ -2025,6 +2027,106 @@ bool TaskAssistantPlugin::RenderGLOverlayMultiCanvas(wxGLContext* pcontext,
 
     if (m_tileChartExportController
             .IsReadyToCapture()) {
+
+        const bool taskCreatorOwnsDraftForExport =
+            m_taskCreatorFrame &&
+            (
+                m_taskCreatorFrame->IsShown() ||
+                m_taskCreatorMapPickMode !=
+                    TaskCreatorMapPickMode::None
+            );
+
+        const auto& exportNavigation =
+            taskCreatorOwnsDraftForExport
+                ? m_taskCreatorFrame
+                      ->GetDefinition()
+                      .navigation
+                : m_taskSession
+                      .GetTaskDefinition()
+                      .navigation;
+
+        wxWindow* exportCanvas =
+            GetOCPNCanvasWindow();
+
+        double exportSx = 1.0;
+        double exportSy = 1.0;
+
+        if (exportCanvas) {
+            const wxSize logicalSize =
+                exportCanvas->GetClientSize();
+
+            if (logicalSize.x > 0 &&
+                logicalSize.y > 0) {
+
+                exportSx =
+                    static_cast<double>(
+                        vp->pix_width
+                    ) /
+                    logicalSize.x;
+
+                exportSy =
+                    static_cast<double>(
+                        vp->pix_height
+                    ) /
+                    logicalSize.y;
+            }
+        }
+
+        const double exportMarkerScale =
+            (exportSx + exportSy) / 2.0;
+
+        glPushAttrib(
+            GL_ENABLE_BIT |
+            GL_COLOR_BUFFER_BIT |
+            GL_LINE_BIT |
+            GL_POINT_BIT |
+            GL_CURRENT_BIT |
+            GL_TEXTURE_BIT
+        );
+
+        glDisable(GL_TEXTURE_2D);
+        glDisable(GL_DEPTH_TEST);
+        glDisable(GL_LIGHTING);
+
+        glEnable(GL_BLEND);
+        glBlendFunc(
+            GL_SRC_ALPHA,
+            GL_ONE_MINUS_SRC_ALPHA
+        );
+
+        glMatrixMode(GL_PROJECTION);
+        glPushMatrix();
+        glLoadIdentity();
+
+        glOrtho(
+            0.0,
+            static_cast<double>(vp->pix_width),
+            static_cast<double>(vp->pix_height),
+            0.0,
+            -1.0,
+            1.0
+        );
+
+        glMatrixMode(GL_MODELVIEW);
+        glPushMatrix();
+        glLoadIdentity();
+
+        task::MagneticVariationRoseRenderer::RenderGL(
+            *vp,
+            exportNavigation,
+            exportMarkerScale
+        );
+
+        glMatrixMode(GL_MODELVIEW);
+        glPopMatrix();
+
+        glMatrixMode(GL_PROJECTION);
+        glPopMatrix();
+
+        glMatrixMode(GL_MODELVIEW);
+        glPopAttrib();
+
+        roseRenderedForTileCapture = true;
 
         wxImage framebuffer;
         wxString tileError;
@@ -2148,14 +2250,48 @@ bool TaskAssistantPlugin::RenderGLOverlayMultiCanvas(wxGLContext* pcontext,
 
                 pageOptions.pageWidthMm = 420.0;
                 pageOptions.pageHeightMm = 297.0;
-                pageOptions.dpi = 300;
-                pageOptions.majorGridMinutes = 5;
+                pageOptions.dpi = 369;
+
+                const double latitudeSpanMinutes =
+                    (
+                        m_tileChartExportController.GetNorthLatDeg() -
+                        m_tileChartExportController.GetSouthLatDeg()
+                    ) * 60.0;
+
+                const double longitudeSpanMinutes =
+                    (
+                        m_tileChartExportController.GetEastLonDeg() -
+                        m_tileChartExportController.GetWestLonDeg()
+                    ) * 60.0;
+
+                const double largestSpanMinutes =
+                    latitudeSpanMinutes > longitudeSpanMinutes
+                        ? latitudeSpanMinutes
+                        : longitudeSpanMinutes;
+
+                if (largestSpanMinutes <= 30.0) {
+                    pageOptions.majorGridMinutes = 2;
+                } else if (largestSpanMinutes <= 120.0) {
+                    pageOptions.majorGridMinutes = 5;
+                } else {
+                    pageOptions.majorGridMinutes = 10;
+                }
+
                 pageOptions.minorTickMinutes = 1;
                 pageOptions.drawMajorGridLines =
                     m_drawExportGrid;
                 pageOptions.drawMinorTicks = true;
                 pageOptions.drawScaleBar = true;
-                pageOptions.title = _("Navigation task chart");
+                const wxString taskTitle =
+                    m_taskSession
+                        .GetTaskDefinition()
+                        .meta
+                        .title;
+
+                pageOptions.title =
+                    taskTitle.IsEmpty()
+                        ? _("Navigation task")
+                        : taskTitle;
 
                 bool saved =
                     task::ChartLayoutRenderer::RenderPage(
@@ -2533,11 +2669,13 @@ if (priority == 0 &&
                   .GetTaskDefinition()
                   .navigation;
 
-    task::MagneticVariationRoseRenderer::RenderGL(
-        *vp,
-        navigation,
-        markerScale
-    );
+    if (!roseRenderedForTileCapture) {
+        task::MagneticVariationRoseRenderer::RenderGL(
+            *vp,
+            navigation,
+            markerScale
+        );
+    }
 
     task::AcceptedRouteRenderer::RenderGL(
         *vp,
